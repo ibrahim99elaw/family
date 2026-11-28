@@ -28,8 +28,8 @@ function layoutH(root) {
   const W = (maxD + 1) * CC + maxD * GX, H = T.sh; let cards = '', boxes = '', path = '';
   const draw = n => {
     const x = W - (n.d + 1) * CC - n.d * GX, top = n.cy - uh(n) / 2;
-    if (n.ppl.length > 1) boxes += `<div class="hb" style="left:${x}px;top:${top}px;width:${CC}px;height:${uh(n)}px"></div>`;
-    n.ppl.forEach((p, i) => { cards += `<div class="hc ${p.gender === 'f' ? 'f' : 'm'}" style="left:${x + PAD}px;top:${top + PAD + i * (CH + SG)}px;width:${CW}px;height:${CH}px"><div class="ha">${p.photo ? `<img src="${esc(p.photo)}">` : esc((p.name || '?')[0])}</div><div class="hn"><b>${esc(p.name)}</b>${p.birth ? `<small>${esc(String(p.birth).slice(0, 4))}</small>` : ''}</div></div>`; });
+    if (n.ppl.length > 1) boxes += `<div class="hz-box" style="left:${x}px;top:${top}px;width:${CC}px;height:${uh(n)}px"></div>`;
+    n.ppl.forEach((p, i) => { cards += `<div class="hz-card ${p.gender === 'f' ? 'f' : 'm'}" style="left:${x + PAD}px;top:${top + PAD + i * (CH + SG)}px;width:${CW}px;height:${CH}px"><div class="hz-av">${p.photo ? `<img src="${esc(p.photo)}">` : esc((p.name || '?')[0])}</div><div class="hz-name"><b>${esc(p.name)}</b>${p.birth ? `<small>${esc(String(p.birth).slice(0, 4))}</small>` : ''}</div></div>`; });
     if (n.kids.length) { const sx = x - GX / 2; path += `M${x} ${n.cy}H${sx}M${sx} ${n.kids[0].cy}V${n.kids[n.kids.length - 1].cy}`; n.kids.forEach(k => { path += `M${sx} ${k.cy}H${W - k.d * (CC + GX)}`; }); n.kids.forEach(draw); }
   }; draw(T);
   return { W, H, html: `<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0"><path d="${path}" fill="none" stroke="#b08a3c" stroke-width="4" stroke-linecap="round"/></svg>${boxes}${cards}` };
