@@ -80,4 +80,12 @@ button,a,.bc,.chip{touch-action:manipulation;-webkit-tap-highlight-color:transpa
 .poster .pc{background:#fff;color:#2a2118;border-color:#4f8fd6;animation:none;box-shadow:0 1px 3px #0003}.poster .pc.f{border-color:#d66fa3}.poster .pc:hover{transform:none;background:#fff}
 .poster .pa{background:#d4a954;color:#1a1405}.poster .lv{color:#d66fa3}
 .poster .tree li::before,.poster .tree li::after,.poster .tree ul ul::before{border-color:#b08a3c}
-@media print{body>*:not(#poster){display:none!important}#poster{display:block!important}html,body{margin:0;padding:0;background:#fff;max-width:none}}
+#posters{display:none}#posters .poster{display:block;break-after:page;page-break-after:always}#posters .poster:last-child{break-after:auto;page-break-after:auto}
+@media print{body>*:not(#posters){display:none!important}#posters{display:block!important}html,body{margin:0;padding:0;background:#fff;max-width:none}}
+
+.poster .pc{width:118px;padding:8px 6px;border-width:3px;border-radius:16px}.poster .pa{width:74px;height:74px;font-size:34px;margin-bottom:6px}.poster .pc b{display:block;font-size:19px;line-height:1.2}
+.poster .tree li::before,.poster .tree li::after{border-top-width:3px}.poster .tree li::after{border-left-width:3px}.poster .tree li:last-child::before{border-right-width:3px}.poster .tree ul ul::before{border-left-width:3px}
+.hb{position:absolute;box-sizing:border-box;background:#fff3d6;border:3px solid #e2c98a;border-radius:22px}
+.hc{position:absolute;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:0 12px;background:#fff;border:4px solid #4f8fd6;border-radius:18px;direction:rtl}.hc.f{border-color:#d66fa3}
+.ha{width:76px;height:76px;border-radius:50%;background:#d4a954;color:#1a1405;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;flex:none;overflow:hidden}.ha img{width:100%;height:100%;object-fit:cover}
+.hn{flex:1;min-width:0;line-height:1.15;text-align:right}.hn b{display:block;font-size:36px;line-height:1.12;color:#2a2118}.hc small{position:absolute;left:12px;top:4px;font-size:18px;color:#8a7a60}

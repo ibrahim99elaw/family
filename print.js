@@ -1,6 +1,6 @@
 // طباعة الشجرة كبوستر للتبرويز: شكل أفقي واضح (الجد يمين والأبناء بعده) أو هرمي، بمقاسات ورق أو لوحة مخصصة
 const PAPER = { A4: [210, 297], A3: [297, 420], A2: [420, 594], A1: [594, 841], A0: [841, 1189], '50x70': [500, 700], '70x100': [700, 1000], '100x150': [1000, 1500] };
-const MM = 96 / 25.4, FONT = { h: 30, v: 19 };
+const MM = 96 / 25.4, FONT = { h: 36, v: 19 };
 const siteUrl = () => new URL('index.html', location.href).href;
 function qrImg(text, px) {
   const q = qrcode(0, 'M'); q.addData(text); q.make();
@@ -17,7 +17,7 @@ function utree(p, stack = []) {
 }
 // الشكل الأفقي: كل جيل عمود، الجد على اليمين، والأسماء بخط كبير
 function layoutH(root) {
-  const CW = 290, CH = 88, PAD = 8, GX = 80, GY = 18, SG = 6, CC = CW + 2 * PAD, T = utree(root);
+  const CW = 330, CH = 100, PAD = 8, GX = 70, GY = 12, SG = 4, CC = CW + 2 * PAD, T = utree(root);
   const uh = n => n.ppl.length * CH + (n.ppl.length - 1) * SG + 2 * PAD, kt = n => n.kids.length ? n.kids.reduce((a, k) => a + k.sh + GY, -GY) : 0;
   let maxD = 0; const size = n => { n.kids.forEach(size); n.sh = Math.max(uh(n), kt(n)); }; size(T);
   const place = (n, d, top) => {
